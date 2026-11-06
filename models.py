@@ -35,8 +35,7 @@ class Cliente(Base):
     id = Column(Integer, primary_key=True, index=True)
     nombre = Column(String, nullable=False)
     email = Column(String, unique=True, nullable=False)
-
-    pedidos = relationship("Pedido", back_populates="cliente")
+    pedidos = relationship("Pedido", back_populates="cliente", cascade="all, delete-orphan")
 
 class Pedido(Base):
     __tablename__ = "pedidos"
