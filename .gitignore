@@ -2,3 +2,4 @@ restaurante.db
 __pycache__/
 *.pyc
 crud/__pycache__/
+views/__pycache__/
