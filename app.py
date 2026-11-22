@@ -12,31 +12,21 @@ class MainApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        self.title("Sistema de gestion - Programación 2")
-        self.geometry("1150x750")
+        self.title("Sistema de Gestión de Pedidos")
+        self.geometry("1000x600")
         
         ctk.set_appearance_mode("Dark") 
         
         # Paleta de colores
-        self.COLOR_BG = "#1A112E"        # Fondo general muy oscuro
-        self.COLOR_SIDEBAR = "#23163F"   # Fondo de la barra lateral
-        self.COLOR_PANEL = "#2B1B4E"     # Contenedor de contenido principal
-        self.COLOR_ACCENT = "#9370DB"    # Lila brillante para botón activo
-        self.COLOR_HOVER = "#BA55D3"     # Hover brillante
-        self.COLOR_TEXT = "#E6E6FA"      # Texto lavanda
+        self.COLOR_BG = "#1A112E"
+        self.COLOR_SIDEBAR = "#23163F"
+        self.COLOR_PANEL = "#2B1B4E"
+        self.COLOR_ACCENT = "#9370DB"
+        self.COLOR_HOVER = "#BA55D3"
+        self.COLOR_TEXT = "#E6E6FA"
         
         self.configure(fg_color=self.COLOR_BG)
-    
-        self.top_bar = ctk.CTkFrame(self, height=40, fg_color="#3D2665", corner_radius=0)
-        self.top_bar.pack(side="top", fill="x")
-        
-        self.lbl_title = ctk.CTkLabel(
-            self.top_bar, 
-            text="✦ ~ Sistema de Gestión de Pedidos ~ ✦", 
-            text_color=self.COLOR_TEXT, 
-            font=("Courier New", 13, "bold")
-        )
-        self.lbl_title.place(relx=0.5, rely=0.5, anchor="center")
+
 
         self.main_container = ctk.CTkFrame(self, fg_color=self.COLOR_BG, corner_radius=0)
         self.main_container.pack(fill="both", expand=True, padx=10, pady=10)

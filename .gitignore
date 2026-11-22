@@ -1,5 +1,7 @@
 restaurante.db
 __pycache__/
+*__pycache__/
 *.pyc
 crud/__pycache__/
 views/__pycache__/
+services/boletas_emitidas
