@@ -19,6 +19,7 @@ class Ingrediente(Base):
     tipo = Column(String, nullable=False)
     cantidad = Column(Float, nullable=False)
     unidad_medida = Column(String, nullable=False)
+    costo_unitario = Column(Float, nullable=False, default=0.0)
 
 class Menu(Base):
     __tablename__ = "menus"
@@ -44,8 +45,7 @@ class Pedido(Base):
     cliente_id = Column(Integer, ForeignKey("clientes.id"), nullable=False)
     descripcion = Column(String)
     total = Column(Float, nullable=False)
-    fecha_creacion = Column(DateTime, default=datetime.utcnow)
+    fecha_creacion = Column(DateTime, default=datetime.now)  # <-- Hora local exacta
     cantidad_menus = Column(Integer, nullable=False)
 
     cliente = relationship("Cliente", back_populates="pedidos")
-    
