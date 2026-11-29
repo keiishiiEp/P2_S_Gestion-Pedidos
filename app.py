@@ -5,7 +5,8 @@ from views import (
     IngredientesView,
     MenusView,
     CompraView,
-    BoletasView
+    BoletasView,
+    GraficosView
 )
 
 class MainApp(ctk.CTk):
@@ -17,7 +18,6 @@ class MainApp(ctk.CTk):
         
         ctk.set_appearance_mode("Dark") 
         
-        # Paleta de colores
         self.COLOR_BG = "#1A112E"
         self.COLOR_SIDEBAR = "#23163F"
         self.COLOR_PANEL = "#2B1B4E"
@@ -26,7 +26,6 @@ class MainApp(ctk.CTk):
         self.COLOR_TEXT = "#E6E6FA"
         
         self.configure(fg_color=self.COLOR_BG)
-
 
         self.main_container = ctk.CTkFrame(self, fg_color=self.COLOR_BG, corner_radius=0)
         self.main_container.pack(fill="both", expand=True, padx=10, pady=10)
@@ -48,10 +47,11 @@ class MainApp(ctk.CTk):
         self.views["Gestión de Menús"] = MenusView(master=self.content_frame)
         self.views["Panel de Compra"] = CompraView(master=self.content_frame)
         self.views["Boletas y Pedidos"] = BoletasView(master=self.content_frame)
+        self.views["Estadísticas"] = GraficosView(master=self.content_frame)
 
         self.nav_buttons = {}
 
-        menu_items = ["Clientes", "Ingredientes", "Gestión de Menús", "Panel de Compra", "Boletas y Pedidos"]
+        menu_items = ["Clientes", "Ingredientes", "Gestión de Menús", "Panel de Compra", "Boletas y Pedidos", "Estadísticas"]
         for item in menu_items:
             btn = ctk.CTkButton(
                 self.sidebar_frame,
